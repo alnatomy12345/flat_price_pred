@@ -67,7 +67,7 @@ with tab1:
 
         with col1:
             st.subheader("Architectural Details")
-            area = st.slider("Total Area (sq ft)", min_value=1500, max_value=16500, value=5000, step=100)
+            area = st.slider("Total Area (sq ft)", min_value=1650, max_value=16200, value=5000, step=50)
             bedrooms = st.slider("Bedrooms", min_value=1, max_value=6, value=3)
             bathrooms = st.slider("Bathrooms", min_value=1, max_value=4, value=2)
             stories = st.slider("Stories", min_value=1, max_value=4, value=2)
@@ -114,7 +114,7 @@ with tab1:
                     st.markdown("---")
                     res_col1, res_col2 = st.columns([1, 2])
                     with res_col1:
-                        st.metric(label="Estimated Market Value", value=f"${predicted_price:,.2f}")
+                        st.metric(label="Estimated Market Value", value=f"₹{predicted_price:,.2f}")
                     with res_col2:
                         st.success("Analysis Complete! Property valuation generated successfully based on local market trends and property features.")
                 else:
@@ -136,8 +136,8 @@ with tab2:
                 # Top metrics
                 m1, m2, m3 = st.columns(3)
                 m1.metric("Total Appraisals", len(df))
-                m2.metric("Average Valuation", f"${df['predicted_price'].mean():,.0f}")
-                m3.metric("Highest Valuation", f"${df['predicted_price'].max():,.0f}")
+                m2.metric("Average Valuation", f"₹{df['predicted_price'].mean():,.0f}")
+                m3.metric("Highest Valuation", f"₹{df['predicted_price'].max():,.0f}")
                 
                 st.markdown("### Valuation Trends over Time")
                 fig1 = px.line(df, x='timestamp', y='predicted_price', markers=True,
