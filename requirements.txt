@@ -1,9 +1,9 @@
 fastapi
 uvicorn
 streamlit
-scikit-learn
+requests
 pandas
+numpy
 plotly
-joblib
 pydantic
-sqlalchemy
+scikit-learn==1.6.1
