@@ -70,10 +70,10 @@ def predict(features: HouseFeatures):
         raise HTTPException(status_code=500, detail="Model is not loaded.")
 
     yes_no = {"Yes": 1, "No": 0}
-    # Alphabetical label encoding, same as training
+    # Alphabetical label encoding, matching the model's negative furnishing coefficient
     furnishing = {"Fully Furnished": 0, "Semi-Furnished": 1, "Unfurnished": 2}
 
-    # The model was trained on min-max scaled features
+    # The model was trained on min-max scaled features (standard Housing dataset ranges)
     def scale(value, low, high):
         return (value - low) / (high - low)
 
@@ -93,10 +93,13 @@ def predict(features: HouseFeatures):
     ]
 
     input_array = np.array(input_features).reshape(1, -1)
+    
     raw_prediction = model.predict(input_array)
+    # the output is a single 2D array typically if model expects 2d.
     predicted_price_scaled = raw_prediction[0] if len(raw_prediction.shape) == 1 else raw_prediction[0][0]
-
-    # Convert the scaled result back to a price
+    
+    # Inverse transform
+    # Target inverse scaler wrapper
     final_price = float(scaler.inverse_transform([[predicted_price_scaled]])[0][0])
 
     # Save to db
@@ -128,6 +131,6 @@ def get_history():
     rows = c.fetchall()
     columns = [desc[0] for desc in c.description]
     conn.close()
-
+    
     history_list = [dict(zip(columns, row)) for row in rows]
     return {"history": history_list}
